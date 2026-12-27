@@ -53,3 +53,5 @@ let remove(let it, let pred)
 }
 
 #endif //@ NCC_GL_ALGORITHM_NHH
+
+//@ EOF

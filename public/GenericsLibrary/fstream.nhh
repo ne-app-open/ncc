@@ -36,3 +36,5 @@ impl fstream : trait fstream_traits
 };
 
 #endif  //@ NCC_GL_FSTREAM_NHH
+
+//@ EOF

@@ -15,6 +15,7 @@
 /* Nectar Compiler Check Driver. */
 /* This is part of the CompilerKit. */
 /* (c) Amlal El Mahrouss 2026 */
+/* (c) Ne.app 2027 */
 
 using namespace CompilerKit;
 
@@ -55,7 +56,7 @@ NC_IMPORT_C bool NectarCheckLine(CompilerKit::STLString& input) {
       return false;
     }
   }
-  
+
   if (input.find("extern ") != CompilerKit::STLString::npos && !input.ends_with(";")) {
     if (input.find(":=") != CompilerKit::STLString::npos) {
       Detail::print_error("A declaration must always end with ';'", "check");
@@ -83,28 +84,28 @@ NC_IMPORT_C bool NectarCheckLine(CompilerKit::STLString& input) {
       input.find("if") == CompilerKit::STLString::npos &&
       input.find("else") == CompilerKit::STLString::npos) {
     if (input.find(";") == CompilerKit::STLString::npos) {
-      Detail::print_error("A function call must always end with ';'", "check");
+      Detail::print_error("A function argument call must always end with ';'", "check");
       return false;
     }
   }
 
   if (input.find("const ") != CompilerKit::STLString::npos && !input.ends_with(";")) {
     if (input.find(":=") != CompilerKit::STLString::npos) {
-      Detail::print_error("A declaration must always end with ';'", "check");
+      Detail::print_error("A variable declaration must always end with ';'", "check");
       return false;
     }
   }
 
   if (input.find("let ") != CompilerKit::STLString::npos && input.ends_with(";")) {
     if (input.find(":=") == CompilerKit::STLString::npos) {
-      Detail::print_error("A declaration must always include with ':='", "check");
+      Detail::print_error("A variable declaration must always include with ':='", "check");
       return false;
     }
   }
 
   if (input.find("const ") != CompilerKit::STLString::npos && input.ends_with(";")) {
     if (input.find(":=") == CompilerKit::STLString::npos) {
-      Detail::print_error("A declaration must always end with ':='", "check");
+      Detail::print_error("A variable declaration must always end with ':='", "check");
       return false;
     }
   }
@@ -119,3 +120,5 @@ NC_IMPORT_C bool NectarCheckLine(CompilerKit::STLString& input) {
 
   return true;
 }
+
+// EOF
